@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Connexion Admin - Ecom prod{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="bg-white app-card shadow-soft p-4">
+        <h1 class="h5 fw-bold text-blue-700 mb-2"><i class="bi bi-shield-lock"></i> Connexion administrateur</h1>
+        <p class="text-slate-600 text-sm">Accès réservé aux administrateurs du site.</p>
+
+        <form method="post" class="mt-3">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          <div class="mb-3">
+            <label class="form-label">Nom d’utilisateur</label>
+            {{ form.username }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mot de passe</label>
+            {{ form.password }}
+          </div>
+
+          <button class="btn btn-blue w-100 rounded-xl">
+            Se connecter <i class="bi bi-arrow-right-circle"></i>
+          </button>
+
+          <button type="button" class="btn btn-outline-primary w-100 rounded-xl mt-2" onclick="history.back()">
+            Retour
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll("input").forEach(el=>{
+    el.classList.add("form-control","rounded-xl");
+  });
+</script>
+{% endblock %}

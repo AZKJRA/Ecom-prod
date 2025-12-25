@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Supprimer colis - Admin{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="bg-white app-card shadow-soft p-4">
+    <h2 class="h5 fw-bold text-blue-700">Supprimer</h2>
+    <p>Confirmer la suppression de <b>{{ object.name }}</b> ?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger rounded-xl">Supprimer</button>
+      <button type="button" class="btn btn-outline-primary rounded-xl" onclick="location.href='{% url 'shipment_list' %}'">Retour</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

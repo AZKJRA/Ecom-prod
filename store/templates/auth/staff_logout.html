@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Déconnexion - Ecom prod{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="bg-white app-card shadow-soft p-4 text-center">
+    <div class="text-blue-700" style="font-size:2rem;"><i class="bi bi-check-circle"></i></div>
+    <h1 class="h5 fw-bold text-blue-700 mt-2">Déconnecté</h1>
+    <p class="text-slate-600">Vous êtes bien déconnecté.</p>
+    <a class="btn btn-blue rounded-xl" href="{% url 'home' %}">Accueil</a>
+  </div>
+</div>
+{% endblock %}

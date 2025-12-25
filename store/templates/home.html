@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Accueil - Ecom prod{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="p-4 bg-white app-card shadow-soft">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div>
+        <h1 class="h4 text-blue-700 fw-bold mb-1">Bienvenue sur Ecom prod</h1>
+        <p class="text-slate-600 mb-0">Découvrez nos produits, commandez rapidement, suivi admin simple.</p>
+      </div>
+      <a class="btn btn-blue rounded-xl px-4" href="{% url 'product_list' %}">
+        Voir les produits <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Admin{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h2 class="h5 fw-bold text-blue-700 mb-0"><i class="bi bi-speedometer2"></i> Tableau de bord</h2>
+    <button class="btn btn-outline-primary rounded-xl" onclick="history.back()">
+      <i class="bi bi-arrow-left"></i> Retour
+    </button>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-4">
+      <div class="bg-white app-card shadow-soft p-4">
+        <div class="text-slate-600 text-sm">Total commandes confirmées</div>
+        <div class="h4 fw-bold text-blue-700">{{ confirmed_total }} FCFA</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-4">
+      <div class="bg-white app-card shadow-soft p-4">
+        <div class="text-slate-600 text-sm">Colis en expédition</div>
+        <div class="h4 fw-bold text-blue-700">{{ shipments_count }}</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-4">
+      <div class="bg-white app-card shadow-soft p-4">
+        <div class="text-slate-600 text-sm">Produits</div>
+        <div class="h4 fw-bold text-blue-700">{{ products_count }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="bg-white app-card shadow-soft p-4">
+        <div class="text-slate-600 text-sm">Commandes</div>
+        <div class="h4 fw-bold text-blue-700">{{ pending_count }}</div>
+        <a class="btn btn-blue rounded-xl w-100 mt-2" href="{% url 'admin_orders' %}">Voir</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="bg-white app-card shadow-soft p-4">
+        <div class="text-slate-600 text-sm">Commandes Confirmées</div>
+        <div class="h4 fw-bold text-blue-700">{{ confirmed_count }}</div>
+        <a class="btn btn-blue rounded-xl w-100 mt-2" href="{% url 'admin_orders_confirmed' %}">Voir</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="bg-white app-card shadow-soft p-4">
+        <div class="text-slate-600 text-sm">Annulées</div>
+        <div class="h4 fw-bold text-blue-700">{{ cancelled_count }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-primary rounded-xl" href="{% url 'product_manage_list' %}">
+      <i class="bi bi-boxes"></i> Gérer produits
+    </a>
+    <a class="btn btn-outline-primary rounded-xl" href="{% url 'shipment_list' %}">
+      <i class="bi bi-truck"></i> Colis en expédition
+    </a>
+  </div>
+
+</div>
+{% endblock %}
